@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { PROFILE, PROJECT_CARDS, STACK_CARDS, THEME } from '../profile-data.mjs';
 import {
   esc,
@@ -10,6 +13,30 @@ import {
   ROBOT_FRAMES,
   ROBOT_PALETTE,
 } from './pixel.mjs';
+
+const __cardsDir = path.dirname(fileURLToPath(import.meta.url));
+const ASSETS_DIR = path.resolve(__cardsDir, '../../assets');
+
+/**
+ * Cari file avatar custom (assets/avatar.jpg|jpeg|png|webp) lalu ubah ke Base64 data URI
+ * agar 100% tampil di dalam <img src="assets/about.svg"> GitHub tanpa terblokir sandbox!
+ */
+function loadCustomAvatarDataUri() {
+  const candidates = [
+    { file: 'avatar.jpg', mime: 'image/jpeg' },
+    { file: 'avatar.jpeg', mime: 'image/jpeg' },
+    { file: 'avatar.png', mime: 'image/png' },
+    { file: 'avatar.webp', mime: 'image/webp' },
+  ];
+  for (const c of candidates) {
+    const full = path.join(ASSETS_DIR, c.file);
+    if (fs.existsSync(full)) {
+      const b64 = fs.readFileSync(full).toString('base64');
+      return { file: c.file, uri: `data:${c.mime};base64,${b64}` };
+    }
+  }
+  return null;
+}
 
 const FONT_SANS = `-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif`;
 const FONT_MONO = `ui-monospace,SFMono-Regular,Menlo,Consolas,monospace`;
@@ -68,20 +95,26 @@ export function generateAboutSvg() {
   const H = 296;
   const rng = makeRng(202607);
 
-  // Pixel portrait Rahmad (22x22 @ scale 5 = 110x110px) di dalam HUD circle cx=138 cy=130
+  // Cek apakah ada foto custom assets/avatar.{jpg,jpeg,png,webp}
+  const customAvatar = loadCustomAvatarDataUri();
+
+  // Fallback pixel portrait jika assets/avatar.* tidak ada
   const pScale = 5;
   const px0 = 138 - (22 * pScale) / 2; // 83
   const py0 = 130 - (22 * pScale) / 2 + 4; // 79
-  const portraitOpen = renderSpriteMatrix(PORTRAIT_OPEN, PORTRAIT_PALETTE, {
-    x: px0,
-    y: py0,
-    scale: pScale,
-  });
-  const portraitBlink = renderSpriteMatrix(PORTRAIT_BLINK, PORTRAIT_PALETTE, {
-    x: px0,
-    y: py0,
-    scale: pScale,
-  });
+  const portraitContent = customAvatar
+    ? `<image href="${customAvatar.uri}" x="74" y="66" width="128" height="128" preserveAspectRatio="xMidYMid slice"/>` +
+      `<circle cx="138" cy="130" r="64" fill="url(#photoVignette)"/>`
+    : `<g class="blink-open">${renderSpriteMatrix(PORTRAIT_OPEN, PORTRAIT_PALETTE, {
+        x: px0,
+        y: py0,
+        scale: pScale,
+      })}</g>` +
+      `<g class="blink-closed" opacity="0">${renderSpriteMatrix(PORTRAIT_BLINK, PORTRAIT_PALETTE, {
+        x: px0,
+        y: py0,
+        scale: pScale,
+      })}</g>`;
 
   // Mini AG Robot companion melayang di kanan bawah potret
   const miniRobot = renderSpriteMatrix(ROBOT_FRAMES.idle, ROBOT_PALETTE, {
@@ -169,6 +202,10 @@ export function generateAboutSvg() {
     <stop offset="0%" stop-color="#22d3ee" stop-opacity=".28"/>
     <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
   </radialGradient>
+  <radialGradient id="photoVignette" cx="50%" cy="46%" r="54%">
+    <stop offset="68%" stop-color="#020617" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#020617" stop-opacity=".42"/>
+  </radialGradient>
   <clipPath id="aboutClip"><rect width="${W}" height="${H}" rx="14"/></clipPath>
   <clipPath id="portraitCircle"><circle cx="138" cy="130" r="64"/></clipPath>
 </defs>
@@ -189,11 +226,10 @@ export function generateAboutSvg() {
     <animateTransform attributeName="transform" type="rotate" from="360 138 130" to="0 138 130" dur="22s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- Pixel Portrait Rahmad Fitrianto -->
+  <!-- Portrait Rahmad Fitrianto (Otomatis embed assets/avatar.* atau fallback pixel-art) -->
   <circle cx="138" cy="130" r="64" fill="#0f172a"/>
   <g clip-path="url(#portraitCircle)">
-    <g class="blink-open">${portraitOpen}</g>
-    <g class="blink-closed" opacity="0">${portraitBlink}</g>
+    ${portraitContent}
   </g>
   <circle cx="138" cy="130" r="64" fill="none" stroke="#22d3ee" stroke-opacity=".45" stroke-width="1.5"/>
 
