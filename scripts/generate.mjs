@@ -16,6 +16,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const ASSETS = path.join(ROOT, 'assets');
 
+// Bump versi ini jika ingin memaksa GitHub CDN langsung menampilkan SVG terbaru tanpa tunggu 5 menit
+const ASSET_VER = '2';
+
 function writeOut(relPath, content) {
   const full = path.join(ROOT, relPath);
   fs.mkdirSync(path.dirname(full), { recursive: true });
@@ -32,8 +35,9 @@ const LINKEDIN_LOGO_DATA = encodeURIComponent(
 
 function buildReadme() {
   const p = PROFILE;
+  const q = `?v=${ASSET_VER}`;
   return `<p align="center">
-  <img src="banner.svg" width="100%" alt="${p.fullName}, ${p.degree} — Sistem Informasi · IT Support · System Analyst · UI/UX Design" />
+  <img src="banner.svg${q}" width="100%" alt="${p.fullName}, ${p.degree} — Sistem Informasi · IT Support · System Analyst · UI/UX Design" />
 </p>
 
 <p align="center">
@@ -44,47 +48,48 @@ function buildReadme() {
   <a href="${p.links.github}"><img src="https://img.shields.io/badge/GitHub-0f172a?style=for-the-badge&logo=github&logoColor=e2e8f0" alt="GitHub" /></a>
 </p>
 
-<h3><img src="assets/header-about.svg" width="100%" alt="About" /></h3>
+<h3><img src="assets/header-about.svg${q}" width="100%" alt="About" /></h3>
 
 <p align="center">
-  <img src="assets/about.svg" width="99%" alt="Character HUD card of ${p.fullName}, ${p.degree}, Sistem Informasi graduate from Universitas Mulawarman, Samarinda, Indonesia." />
+  <img src="assets/about.svg${q}" width="99%" alt="Character HUD card of ${p.fullName}, ${p.degree}, Sistem Informasi graduate from Universitas Mulawarman, Samarinda, Indonesia." />
 </p>
 
-<h3><img src="assets/header-competencies.svg" width="100%" alt="Competencies &amp; Stack" /></h3>
+<h3><img src="assets/header-competencies.svg${q}" width="100%" alt="Competencies &amp; Stack" /></h3>
 
 <p align="center">
-  <img src="assets/stack-support.svg" width="49%" alt="IT Support &amp; Network" />
-  <img src="assets/stack-analyst.svg" width="49%" alt="System Analyst &amp; Data" />
-  <img src="assets/stack-uiux.svg" width="49%" alt="UI/UX Design &amp; Web" />
-  <img src="assets/stack-ops.svg" width="49%" alt="Inventory Control &amp; Sales Consultant" />
+  <img src="assets/stack-support.svg${q}" width="49%" alt="IT Support &amp; Network" />
+  <img src="assets/stack-analyst.svg${q}" width="49%" alt="System Analyst &amp; Data" />
+  <img src="assets/stack-uiux.svg${q}" width="49%" alt="UI/UX Design &amp; Web" />
+  <img src="assets/stack-ops.svg${q}" width="49%" alt="Inventory Control &amp; Sales Consultant" />
 </p>
 
-<h3><img src="assets/header-projects.svg" width="100%" alt="Featured Projects" /></h3>
+<h3><img src="assets/header-projects.svg${q}" width="100%" alt="Featured Projects" /></h3>
 
 <p align="center">
-  <a href="${PROJECT_CARDS[0].url}"><img src="assets/project-faznet.svg" width="49%" alt="Faznet Mobile Redesign" /></a>
-  <a href="${PROJECT_CARDS[1].url}"><img src="assets/project-portfolio.svg" width="49%" alt="Personal Portfolio SI" /></a>
-  <a href="${PROJECT_CARDS[2].url}"><img src="assets/project-telkom-bot.svg" width="49%" alt="Telkom Akses Bot &amp; ODP" /></a>
-  <a href="${PROJECT_CARDS[3].url}"><img src="assets/project-datmin.svg" width="49%" alt="ML &amp; Data Mining Labs" /></a>
+  <a href="${PROJECT_CARDS[0].url}"><img src="assets/project-faznet.svg${q}" width="49%" alt="Faznet Mobile Redesign" /></a>
+  <a href="${PROJECT_CARDS[1].url}"><img src="assets/project-portfolio.svg${q}" width="49%" alt="Personal Portfolio SI" /></a>
+  <a href="${PROJECT_CARDS[2].url}"><img src="assets/project-telkom-bot.svg${q}" width="49%" alt="Telkom Akses Bot &amp; ODP" /></a>
+  <a href="${PROJECT_CARDS[3].url}"><img src="assets/project-datmin.svg${q}" width="49%" alt="ML &amp; Data Mining Labs" /></a>
 </p>
 
-<h3><img src="assets/header-activity.svg" width="100%" alt="Activity &amp; Journey" /></h3>
+<h3><img src="assets/header-activity.svg${q}" width="100%" alt="Activity &amp; Journey" /></h3>
 
 <p align="center">
-  <img src="activity.svg" width="99%" alt="Animated pixel platformer activity &amp; journey of @${p.username}" />
+  <img src="activity.svg${q}" width="99%" alt="Interactive activity &amp; journey arena of @${p.username}" />
 </p>
 
 <br />
 
 <p align="center">
-  <img src="assets/footer.svg" width="100%" alt="Thanks for visiting" />
+  <img src="assets/footer.svg${q}" width="100%" alt="Thanks for visiting" />
 </p>
 
-<p align="center"><sub>© 2026 ${p.fullName} (@${p.username}) · Styled after the AG Portfolio</sub></p>
+<p align="center"><sub>© 2026 ${p.fullName} (@${p.username}) · Modern Interactive GitHub Profile</sub></p>
 `;
 }
 
 function buildPreviewHtml() {
+  const q = `?v=${ASSET_VER}`;
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -106,7 +111,7 @@ function buildPreviewHtml() {
       padding: 28px 32px;
       background: #0d1117;
       border: 1px solid #30363d;
-      border-radius: 10px;
+      border-radius: 12px;
     }
     .gh-topbar {
       display: flex;
@@ -120,19 +125,19 @@ function buildPreviewHtml() {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     .gh-topbar b { color: #e6edf3; }
-    .center { text-align: center; }
     .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 22px; }
-    .badges img { height: 28px; border-radius: 4px; }
-    .header-wrap { margin: 22px 0 12px; }
+    .badges img { height: 28px; border-radius: 5px; }
+    .header-wrap { margin: 24px 0 12px; }
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
-    .grid-2 img, .grid-2 a { display: block; width: 100%; }
+    .grid-2 img, .grid-2 a { display: block; width: 100%; transition: transform .2s ease; }
+    .grid-2 a:hover { transform: translateY(-2px); }
     img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
     .copy {
-      margin-top: 14px;
+      margin-top: 16px;
       text-align: center;
       font-size: 12px;
       color: #8b949e;
@@ -143,10 +148,10 @@ function buildPreviewHtml() {
   <main class="gh-readme">
     <div class="gh-topbar">
       <span><b>${PROFILE.username}</b> / README.md</span>
-      <span>GitHub Dark Preview</span>
+      <span>Modern Interactive Preview (v${ASSET_VER})</span>
     </div>
 
-    <img src="./banner.svg" alt="Banner" />
+    <img src="./banner.svg${q}" alt="Banner" />
 
     <div class="badges">
       <a href="${PROFILE.links.linkedin}" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0f172a?style=for-the-badge&logo=${LINKEDIN_LOGO_DATA}" alt="LinkedIn" /></a>
@@ -156,30 +161,30 @@ function buildPreviewHtml() {
       <a href="${PROFILE.links.github}" target="_blank"><img src="https://img.shields.io/badge/GitHub-0f172a?style=for-the-badge&logo=github&logoColor=e2e8f0" alt="GitHub" /></a>
     </div>
 
-    <div class="header-wrap"><img src="./assets/header-about.svg" alt="About" /></div>
-    <img src="./assets/about.svg" alt="About Card" />
+    <div class="header-wrap"><img src="./assets/header-about.svg${q}" alt="About" /></div>
+    <img src="./assets/about.svg${q}" alt="About Card" />
 
-    <div class="header-wrap"><img src="./assets/header-competencies.svg" alt="Competencies & Stack" /></div>
+    <div class="header-wrap"><img src="./assets/header-competencies.svg${q}" alt="Competencies & Stack" /></div>
     <div class="grid-2">
-      <img src="./assets/stack-support.svg" alt="IT Support & Network" />
-      <img src="./assets/stack-analyst.svg" alt="System Analyst & Data" />
-      <img src="./assets/stack-uiux.svg" alt="UI/UX Design & Web" />
-      <img src="./assets/stack-ops.svg" alt="Inventory & Sales Ops" />
+      <img src="./assets/stack-support.svg${q}" alt="IT Support & Network" />
+      <img src="./assets/stack-analyst.svg${q}" alt="System Analyst & Data" />
+      <img src="./assets/stack-uiux.svg${q}" alt="UI/UX Design & Web" />
+      <img src="./assets/stack-ops.svg${q}" alt="Inventory & Sales Ops" />
     </div>
 
-    <div class="header-wrap"><img src="./assets/header-projects.svg" alt="Featured Projects" /></div>
+    <div class="header-wrap"><img src="./assets/header-projects.svg${q}" alt="Featured Projects" /></div>
     <div class="grid-2">
-      <a href="${PROJECT_CARDS[0].url}" target="_blank"><img src="./assets/project-faznet.svg" alt="Faznet Redesign" /></a>
-      <a href="${PROJECT_CARDS[1].url}" target="_blank"><img src="./assets/project-portfolio.svg" alt="Portfolio SI" /></a>
-      <a href="${PROJECT_CARDS[2].url}" target="_blank"><img src="./assets/project-telkom-bot.svg" alt="Telkom Bot" /></a>
-      <a href="${PROJECT_CARDS[3].url}" target="_blank"><img src="./assets/project-datmin.svg" alt="Data Mining" /></a>
+      <a href="${PROJECT_CARDS[0].url}" target="_blank"><img src="./assets/project-faznet.svg${q}" alt="Faznet Redesign" /></a>
+      <a href="${PROJECT_CARDS[1].url}" target="_blank"><img src="./assets/project-portfolio.svg${q}" alt="Portfolio SI" /></a>
+      <a href="${PROJECT_CARDS[2].url}" target="_blank"><img src="./assets/project-telkom-bot.svg${q}" alt="Telkom Bot" /></a>
+      <a href="${PROJECT_CARDS[3].url}" target="_blank"><img src="./assets/project-datmin.svg${q}" alt="Data Mining" /></a>
     </div>
 
-    <div class="header-wrap"><img src="./assets/header-activity.svg" alt="Activity & Journey" /></div>
-    <img src="./activity.svg" alt="Activity Platformer" />
+    <div class="header-wrap"><img src="./assets/header-activity.svg${q}" alt="Activity & Journey" /></div>
+    <img src="./activity.svg${q}" alt="Activity Arena" />
 
-    <div style="margin-top: 22px;"><img src="./assets/footer.svg" alt="Footer" /></div>
-    <p class="copy">© 2026 ${PROFILE.fullName} (@${PROFILE.username}) · Styled after the AG Portfolio</p>
+    <div style="margin-top: 24px;"><img src="./assets/footer.svg${q}" alt="Footer" /></div>
+    <p class="copy">© 2026 ${PROFILE.fullName} (@${PROFILE.username}) · Modern Interactive GitHub Profile</p>
   </main>
 </body>
 </html>
@@ -195,11 +200,11 @@ async function main() {
   // 1. Hero Banner
   writeOut('banner.svg', generateBannerSvg());
 
-  // 2. Section Headers
-  writeOut('assets/header-about.svg', generateHeaderSvg('ABOUT'));
-  writeOut('assets/header-competencies.svg', generateHeaderSvg('COMPETENCIES & STACK'));
-  writeOut('assets/header-projects.svg', generateHeaderSvg('FEATURED PROJECTS'));
-  writeOut('assets/header-activity.svg', generateHeaderSvg('ACTIVITY & JOURNEY'));
+  // 2. Modern Numbered Section Headers
+  writeOut('assets/header-about.svg', generateHeaderSvg('ABOUT', '01', '#22d3ee'));
+  writeOut('assets/header-competencies.svg', generateHeaderSvg('COMPETENCIES & STACK', '02', '#38bdf8'));
+  writeOut('assets/header-projects.svg', generateHeaderSvg('FEATURED PROJECTS', '03', '#818cf8'));
+  writeOut('assets/header-activity.svg', generateHeaderSvg('ACTIVITY & JOURNEY', '04', '#34d399'));
 
   // 3. About Character Card
   writeOut('assets/about.svg', generateAboutSvg());
@@ -214,7 +219,7 @@ async function main() {
     writeOut(proj.file, generateProjectCardSvg(proj, idx));
   });
 
-  // 6. Activity Platformer Level
+  // 6. Activity Arena
   let contribData = null;
   if (useLive) {
     console.log(`→ Fetching live GitHub contributions for @${PROFILE.username}...`);
@@ -232,7 +237,7 @@ async function main() {
   writeOut('README.md', buildReadme());
   writeOut('preview.html', buildPreviewHtml());
 
-  console.log('\nDone! All animated SVG assets and README.md are ready.');
+  console.log('\nDone! All modern interactive SVG assets and README.md are ready.');
 }
 
 main().catch((err) => {
