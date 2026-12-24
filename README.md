@@ -10,13 +10,13 @@
   <a href="https://github.com/rhmdftrianto"><img src="https://img.shields.io/badge/GitHub-0f172a?style=for-the-badge&logo=github&logoColor=e2e8f0" alt="GitHub" /></a>
 </p>
 
-<h3><img src="assets/generated/header-about-a730677d.svg" width="100%" alt="About" /></h3>
+<h3><img src="assets/generated/header-about-83a57cb1.svg" width="100%" alt="About" /></h3>
 
 <p align="center">
   <img src="assets/generated/about-9dc1165c.svg" width="99%" alt="Character HUD card of Rahmad Fitrianto, S.Kom., Sistem Informasi graduate from Universitas Mulawarman, Samarinda, Indonesia." />
 </p>
 
-<h3><img src="assets/generated/header-competencies-e9bff3df.svg" width="100%" alt="Competencies &amp; Stack" /></h3>
+<h3><img src="assets/generated/header-competencies-b5f55277.svg" width="100%" alt="Competencies &amp; Stack" /></h3>
 
 <p align="center">
   <img src="assets/generated/stack-support-9912450f.svg" width="49%" alt="IT Support &amp; Network" />
@@ -25,7 +25,7 @@
   <img src="assets/generated/stack-ops-e288cfea.svg" width="49%" alt="Inventory Control &amp; Sales Consultant" />
 </p>
 
-<h3><img src="assets/generated/header-projects-ec9a9f8a.svg" width="100%" alt="Featured Projects" /></h3>
+<h3><img src="assets/generated/header-projects-7cdf6582.svg" width="100%" alt="Featured Projects" /></h3>
 
 <p align="center">
   <a href="https://www.figma.com/design/3tMQozn4XyaPYhWqQPaLQS/Design-Faznet?node-id=762-15300&t=OkQLDW0jQho9VJnr-1"><img src="assets/generated/project-faznet-22017fea.svg" width="49%" alt="Faznet Mobile Redesign" /></a>
@@ -34,10 +34,10 @@
   <a href="https://github.com/rhmdftrianto/DATMIN"><img src="assets/generated/project-datmin-7bf9850e.svg" width="49%" alt="ML &amp; Data Mining Labs" /></a>
 </p>
 
-<h3><img src="assets/generated/header-activity-678914ce.svg" width="100%" alt="Activity &amp; Journey" /></h3>
+<h3><img src="assets/generated/header-activity-ab11ddc3.svg" width="100%" alt="Activity &amp; Journey" /></h3>
 
 <p align="center">
-  <img src="assets/generated/activity-9f8eda02.svg" width="99%" alt="Interactive activity &amp; journey arena of @rhmdftrianto" />
+  <img src="assets/generated/activity-6558ee26.svg" width="99%" alt="Interactive activity &amp; journey arena of @rhmdftrianto" />
 </p>
 
 <br />

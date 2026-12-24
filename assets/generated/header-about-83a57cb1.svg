@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 44" width="900" height="44" role="img" aria-label="ABOUT">
+<style>
+.num{font:700 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#22d3ee;letter-spacing:.06em}
+.ttl{font:800 13.5px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;letter-spacing:.14em}
+.pulse{stroke-dasharray:56 360;animation:flow 3.8s linear infinite}
+@keyframes flow{0%{stroke-dashoffset:416}100%{stroke-dashoffset:0}}
+@keyframes dotGlow{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+  <linearGradient id="pillBg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0f172a"/>
+    <stop offset="100%" stop-color="#091326"/>
+  </linearGradient>
+  <linearGradient id="ttlGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffffff"/>
+    <stop offset="72%" stop-color="#e0f2fe"/>
+    <stop offset="100%" stop-color="#22d3ee"/>
+  </linearGradient>
+  <linearGradient id="railGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#22d3ee" stop-opacity=".75"/>
+    <stop offset="55%" stop-color="#3b82f6" stop-opacity=".45"/>
+    <stop offset="100%" stop-color="#6366f1" stop-opacity=".18"/>
+  </linearGradient>
+</defs>
+
+<!-- Unified Dark Glass Header Pill (100% terbaca di Light Mode & Dark Mode!) -->
+<rect x="0.75" y="5" width="127" height="34" rx="10" fill="url(#pillBg)" stroke="#22d3ee" stroke-opacity=".62" stroke-width="1.3"/>
+<!-- Number Sub-Badge inside Pill -->
+<rect x="6" y="10" width="32" height="24" rx="7" fill="#020617" stroke="#22d3ee" stroke-opacity=".42" stroke-width="1"/>
+<text class="num" x="22" y="25.5" text-anchor="middle">01</text>
+
+<!-- Sleek Uppercase Title inside Dark Pill -->
+<text class="ttl" x="50" y="26.5" fill="url(#ttlGrad)">ABOUT</text>
+
+<!-- Trailing Animated Signal Rail (pakai rect agar linearGradient horizontal terender mulus di Light & Dark Mode!) -->
+<rect x="143" y="21.2" width="745" height="1.6" rx="0.8" fill="url(#railGrad)"/>
+<line class="pulse" x1="143" y1="22" x2="888" y2="22" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round"/>
+<circle r="3.4" fill="#22d3ee">
+  <animateMotion path="M143 22 H888" dur="3.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="143" cy="22" r="2.8" fill="#22d3ee" style="animation:dotGlow 2.4s ease-in-out infinite"/>
+<circle cx="888" cy="22" r="2.4" fill="#6366f1" opacity=".8"/>
+</svg>

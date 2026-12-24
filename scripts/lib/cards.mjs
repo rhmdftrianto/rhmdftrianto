@@ -32,52 +32,60 @@ function loadCustomAvatarDataUri() {
 }
 
 /**
- * 1. Modern Sleek Section Header (900 x 42) — Numbered Glass Pill + Animated Data Orb Rail
+ * 1. Modern Sleek Section Header (900 x 44) — Unified Dark Glass Pill + Animated Signal Rail
+ * Terbaca 100% tajam di GitHub Light Mode (background putih) MAUPUN Dark Mode!
  */
 export function generateHeaderSvg(label, num = '01', accent = '#22d3ee') {
   const W = 900;
-  const H = 42;
+  const H = 44;
   const titleEstW = Math.round(label.length * 10.6);
-  const lineStart = Math.min(W - 100, 52 + titleEstW + 18);
-  const lineEnd = W - 14;
+  const pillW = Math.min(W - 140, 56 + titleEstW + 18);
+  const lineStart = pillW + 16;
+  const lineEnd = W - 12;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}">
 <style>
 .num{font:700 11px ${FONT_MONO};fill:${accent};letter-spacing:.06em}
-.ttl{font:800 14.5px ${FONT_SANS};letter-spacing:.14em}
+.ttl{font:800 13.5px ${FONT_SANS};letter-spacing:.14em}
 .pulse{stroke-dasharray:56 360;animation:flow 3.8s linear infinite}
 @keyframes flow{0%{stroke-dashoffset:416}100%{stroke-dashoffset:0}}
-@keyframes dotGlow{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes dotGlow{0%,100%{opacity:.45}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <defs>
+  <linearGradient id="pillBg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0f172a"/>
+    <stop offset="100%" stop-color="#091326"/>
+  </linearGradient>
   <linearGradient id="ttlGrad" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#f8fafc"/>
-    <stop offset="70%" stop-color="#e0f2fe"/>
+    <stop offset="0%" stop-color="#ffffff"/>
+    <stop offset="72%" stop-color="#e0f2fe"/>
     <stop offset="100%" stop-color="${accent}"/>
   </linearGradient>
   <linearGradient id="railGrad" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="${accent}" stop-opacity=".48"/>
-    <stop offset="65%" stop-color="#3b82f6" stop-opacity=".28"/>
-    <stop offset="100%" stop-color="#6366f1" stop-opacity=".12"/>
+    <stop offset="0%" stop-color="${accent}" stop-opacity=".75"/>
+    <stop offset="55%" stop-color="#3b82f6" stop-opacity=".45"/>
+    <stop offset="100%" stop-color="#6366f1" stop-opacity=".18"/>
   </linearGradient>
 </defs>
 
-<!-- Numbered Glass Pill -->
-<rect x="0.5" y="7" width="38" height="28" rx="8" fill="#0f172a" stroke="${accent}" stroke-opacity=".5" stroke-width="1.2"/>
-<text class="num" x="19.5" y="25" text-anchor="middle">${esc(num)}</text>
+<!-- Unified Dark Glass Header Pill (100% terbaca di Light Mode & Dark Mode!) -->
+<rect x="0.75" y="5" width="${pillW}" height="34" rx="10" fill="url(#pillBg)" stroke="${accent}" stroke-opacity=".62" stroke-width="1.3"/>
+<!-- Number Sub-Badge inside Pill -->
+<rect x="6" y="10" width="32" height="24" rx="7" fill="#020617" stroke="${accent}" stroke-opacity=".42" stroke-width="1"/>
+<text class="num" x="22" y="25.5" text-anchor="middle">${esc(num)}</text>
 
-<!-- Sleek Modern Uppercase Title -->
-<text class="ttl" x="52" y="26" fill="url(#ttlGrad)">${esc(label)}</text>
+<!-- Sleek Uppercase Title inside Dark Pill -->
+<text class="ttl" x="50" y="26.5" fill="url(#ttlGrad)">${esc(label)}</text>
 
-<!-- Trailing Animated Signal Rail -->
-<line x1="${lineStart}" y1="21" x2="${lineEnd}" y2="21" stroke="url(#railGrad)" stroke-width="1.5"/>
-<line class="pulse" x1="${lineStart}" y1="21" x2="${lineEnd}" y2="21" stroke="${accent}" stroke-width="2" stroke-linecap="round"/>
-<circle r="3" fill="${accent}">
-  <animateMotion path="M${lineStart} 21 H${lineEnd}" dur="3.8s" repeatCount="indefinite"/>
+<!-- Trailing Animated Signal Rail (pakai rect agar linearGradient horizontal terender mulus di Light & Dark Mode!) -->
+<rect x="${lineStart}" y="21.2" width="${lineEnd - lineStart}" height="1.6" rx="0.8" fill="url(#railGrad)"/>
+<line class="pulse" x1="${lineStart}" y1="22" x2="${lineEnd}" y2="22" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>
+<circle r="3.4" fill="${accent}">
+  <animateMotion path="M${lineStart} 22 H${lineEnd}" dur="3.8s" repeatCount="indefinite"/>
 </circle>
-<circle cx="${lineStart}" cy="21" r="2.6" fill="${accent}" style="animation:dotGlow 2.4s ease-in-out infinite"/>
-<circle cx="${lineEnd}" cy="21" r="2.2" fill="#6366f1" opacity=".7"/>
+<circle cx="${lineStart}" cy="22" r="2.8" fill="${accent}" style="animation:dotGlow 2.4s ease-in-out infinite"/>
+<circle cx="${lineEnd}" cy="22" r="2.4" fill="#6366f1" opacity=".8"/>
 </svg>`;
 }
 
