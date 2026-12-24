@@ -116,7 +116,7 @@ export async function fetchGitHubContributions(username) {
  * 1. Jul 2018 – Jun 2021 : SMK Negeri 7 Samarinda (TKJ)
  * 2. Jan 2020 – Apr 2020 : IT Support (PKL) · BPKAD Kota Samarinda
  * 3. Agu 2021 – Des 2025 : S1 Sistem Informasi · Universitas Mulawarman
- * 4. Feb 2022 – Des 2025 : Staf KPSDM (ISA) & Staf Mobile Legends (UKM E-Sports)
+ * 4. Feb 2022 – Des 2025 : Staf KPSDM (INFORSA) & Staf Mobile Legends (UKM E-Sports)
  * 5. Agu 2023 – Des 2023 : UI/UX Bootcamp (MSIB 5) · PT. GreatEdu Global Mahardika
  * 6. Feb 2024 – Jun 2024 : Helpdesk (MSIB 6) · PT. Telkom Akses Balikpapan
  * 7. Des 2025            : Lulus S.Kom. (IPK 3.98 / 4.00) · Universitas Mulawarman
@@ -126,7 +126,7 @@ const CAREER_MILESTONES = [
   { col: 3, year: '2018', short: 'SMKN 7', popup: 'SMKN 7 TKJ', color: '#f59e0b', peak: 2 },
   { col: 9, year: '2020', short: 'BPKAD', popup: 'IT Support BPKAD', color: '#38bdf8', peak: 2 },
   { col: 15, year: '2021', short: 'UNMUL', popup: 'UNMUL S1 SI', color: '#60a5fa', peak: 3 },
-  { col: 22, year: '2022', short: 'ISA·UKM', popup: 'ISA & E-Sports', color: '#818cf8', peak: 3 },
+  { col: 22, year: '2022', short: 'INFORSA', popup: 'INFORSA & E-Sports', color: '#818cf8', peak: 3 },
   { col: 29, year: '2023', short: 'GreatEdu', popup: 'UI/UX GreatEdu', color: '#fb7185', peak: 3 },
   { col: 35, year: '2024', short: 'Telkom', popup: 'Helpdesk Telkom', color: '#f59e0b', peak: 4 },
   { col: 42, year: '2025', short: 'S.Kom', popup: 'S.Kom · IPK 3.98', color: '#22d3ee', peak: 4 },
@@ -428,7 +428,7 @@ export function generateActivitySvg(contribData) {
     ? `Career Timeline 2018–2026 · ${contribData.total} Live Commits · IPK ${PROFILE.stats.gpa}`
     : `Career Timeline 2018–2026 · ${PROFILE.stats.publicRepos} Repos · ${PROFILE.stats.certifications} Certs · IPK ${PROFILE.stats.gpa}`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Rahmad Fitrianto career timeline 2018 to 2026: SMKN 7 Samarinda, BPKAD IT Support, Universitas Mulawarman SI, ISA and E-Sports, GreatEdu UI/UX, Telkom Akses Helpdesk, S.Kom IPK 3.98, Sales Consultant PT Subur Makmur Jaya">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Rahmad Fitrianto career timeline 2018 to 2026: SMKN 7 Samarinda, BPKAD IT Support, Universitas Mulawarman SI, INFORSA and E-Sports, GreatEdu UI/UX, Telkom Akses Helpdesk, S.Kom IPK 3.98, Sales Consultant PT Subur Makmur Jaya">
 <title>Career Journey 2018–2026 &amp; Activity Arena — @rhmdftrianto</title>
 <style>
 .st{font:500 12px ${FONT_SANS};fill:#94a3b8}

@@ -37,7 +37,7 @@
 <h3><img src="assets/generated/header-activity-678914ce.svg" width="100%" alt="Activity &amp; Journey" /></h3>
 
 <p align="center">
-  <img src="assets/generated/activity-ef581da3.svg" width="99%" alt="Interactive activity &amp; journey arena of @rhmdftrianto" />
+  <img src="assets/generated/activity-9f8eda02.svg" width="99%" alt="Interactive activity &amp; journey arena of @rhmdftrianto" />
 </p>
 
 <br />
