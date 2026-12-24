@@ -1,0 +1,49 @@
+<p align="center">
+  <img src="banner.svg" width="100%" alt="Rahmad Fitrianto, S.Kom. — Sistem Informasi · IT Support · System Analyst · UI/UX Design" />
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/rahmad-fitrianto-b1a7b1278"><img src="https://img.shields.io/badge/LinkedIn-0f172a?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzIyZDNlZSI%2BPHBhdGggZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYTIuMDYyIDIuMDYyIDAgMSAxIDAtNC4xMjUgMi4wNjIgMi4wNjIgMCAwIDEgMCA0LjEyNXptMS43ODIgMTMuMDE5SDMuNTU1VjloMy41NjR2MTEuNDUyek0yMi4yMjUgMEgxLjc3MUMuNzkyIDAgMCAuNzc0IDAgMS43Mjl2MjAuNTQyQzAgMjMuMjI3Ljc5MiAyNCAxLjc3MSAyNGgyMC40NTFDMjMuMiAyNCAyNCAyMy4yMjcgMjQgMjIuMjcxVjEuNzI5QzI0IC43NzQgMjMuMiAwIDIyLjIyMiAwaC4wMDN6Ii8%2BPC9zdmc%2B" alt="LinkedIn" /></a>
+  <a href="mailto:rhmdftrianto@gmail.com"><img src="https://img.shields.io/badge/Email-0f172a?style=for-the-badge&logo=gmail&logoColor=38bdf8" alt="Email" /></a>
+  <a href="https://wa.me/628981233488"><img src="https://img.shields.io/badge/WhatsApp-0f172a?style=for-the-badge&logo=whatsapp&logoColor=34d399" alt="WhatsApp" /></a>
+  <a href="https://www.figma.com/design/3tMQozn4XyaPYhWqQPaLQS/Design-Faznet?node-id=762-15300&t=OkQLDW0jQho9VJnr-1"><img src="https://img.shields.io/badge/Figma_Case_Study-0f172a?style=for-the-badge&logo=figma&logoColor=fb7185" alt="Figma Faznet" /></a>
+  <a href="https://github.com/rhmdftrianto"><img src="https://img.shields.io/badge/GitHub-0f172a?style=for-the-badge&logo=github&logoColor=e2e8f0" alt="GitHub" /></a>
+</p>
+
+<h3><img src="assets/header-about.svg" width="100%" alt="About" /></h3>
+
+<p align="center">
+  <img src="assets/about.svg" width="99%" alt="Character HUD card of Rahmad Fitrianto, S.Kom., Sistem Informasi graduate from Universitas Mulawarman, Samarinda, Indonesia." />
+</p>
+
+<h3><img src="assets/header-competencies.svg" width="100%" alt="Competencies &amp; Stack" /></h3>
+
+<p align="center">
+  <img src="assets/stack-support.svg" width="49%" alt="IT Support &amp; Network" />
+  <img src="assets/stack-analyst.svg" width="49%" alt="System Analyst &amp; Data" />
+  <img src="assets/stack-uiux.svg" width="49%" alt="UI/UX Design &amp; Web" />
+  <img src="assets/stack-ops.svg" width="49%" alt="Inventory Control &amp; Sales Consultant" />
+</p>
+
+<h3><img src="assets/header-projects.svg" width="100%" alt="Featured Projects" /></h3>
+
+<p align="center">
+  <a href="https://www.figma.com/design/3tMQozn4XyaPYhWqQPaLQS/Design-Faznet?node-id=762-15300&t=OkQLDW0jQho9VJnr-1"><img src="assets/project-faznet.svg" width="49%" alt="Faznet Mobile Redesign" /></a>
+  <a href="https://github.com/rhmdftrianto"><img src="assets/project-portfolio.svg" width="49%" alt="Personal Portfolio SI" /></a>
+  <a href="https://www.linkedin.com/in/rahmad-fitrianto-b1a7b1278"><img src="assets/project-telkom-bot.svg" width="49%" alt="Telkom Akses Bot &amp; ODP" /></a>
+  <a href="https://github.com/rhmdftrianto/DATMIN"><img src="assets/project-datmin.svg" width="49%" alt="ML &amp; Data Mining Labs" /></a>
+</p>
+
+<h3><img src="assets/header-activity.svg" width="100%" alt="Activity &amp; Journey" /></h3>
+
+<p align="center">
+  <img src="activity.svg" width="99%" alt="Animated pixel platformer activity &amp; journey of @rhmdftrianto" />
+</p>
+
+<br />
+
+<p align="center">
+  <img src="assets/footer.svg" width="100%" alt="Thanks for visiting" />
+</p>
+
+<p align="center"><sub>© 2026 Rahmad Fitrianto (@rhmdftrianto) · Styled after the AG Portfolio</sub></p>

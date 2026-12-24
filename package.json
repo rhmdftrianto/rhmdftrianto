@@ -1,0 +1,11 @@
+{
+  "name": "rhmdftrianto-github-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Animated SVG GitHub Profile README generator for Rahmad Fitrianto (@rhmdftrianto), styled after the AG Portfolio aesthetic.",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "generate:live": "node scripts/generate.mjs --live"
+  }
+}

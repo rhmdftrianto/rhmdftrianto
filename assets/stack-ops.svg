@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 192" width="440" height="192" role="img" aria-label="Inventory Control and Sales Consultant skills">
+<style>
+.badge{font:700 9.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#34d399;letter-spacing:.09em}
+.title{font:700 18px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#f8fafc}
+.chip{font:500 11px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#cbd5e1}
+.pulse{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.gloss{animation:gloss 7.5s ease-in-out 3.3s infinite}
+@keyframes gloss{0%{transform:translateX(-160px)}30%,100%{transform:translateX(600px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0f172a"/>
+    <stop offset="100%" stop-color="#0b1120"/>
+  </linearGradient>
+  <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#34d399" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#34d399" stop-opacity=".1"/>
+    <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="clip"><rect width="440" height="192" rx="14"/></clipPath>
+</defs>
+
+<g clip-path="url(#clip)">
+  <rect width="440" height="192" fill="url(#bg)"/>
+  <!-- Top Accent Hairline -->
+  <rect x="0" y="0" width="440" height="3" fill="#34d399" opacity=".85"/>
+
+  <text class="badge" x="22" y="34">04 · OPERATIONS</text>
+  <text class="title" x="22" y="58">Inventory &amp; Sales Ops</text>
+
+  <g transform="translate(376,22)"><rect x="0" y="0" width="42" height="42" rx="10" fill="#0b1120" stroke="#34d399" stroke-opacity=".35"/><rect x="9" y="24" width="6" height="10" rx="1.5" fill="#38bdf8"/><rect x="18" y="18" width="6" height="16" rx="1.5" fill="#34d399"/><rect x="27" y="11" width="6" height="23" rx="1.5" fill="#22d3ee" class="pulse"/></g>
+  <g><rect x="22" y="78" width="192" height="26" rx="7" fill="#0b1120" stroke="#1e293b"/><text class="chip" x="32" y="95">Inventory Control</text><rect x="184" y="88" width="5" height="6" rx="1.5" fill="#34d399"/><rect x="192" y="88" width="5" height="6" rx="1.5" fill="#34d399"/><rect x="200" y="88" width="5" height="6" rx="1.5" fill="#34d399"/></g><g><rect x="224" y="78" width="192" height="26" rx="7" fill="#0b1120" stroke="#1e293b"/><text class="chip" x="234" y="95">Stock Opname Audit</text><rect x="386" y="88" width="5" height="6" rx="1.5" fill="#34d399"/><rect x="394" y="88" width="5" height="6" rx="1.5" fill="#34d399"/><rect x="402" y="88" width="5" height="6" rx="1.5" fill="#34d399"/></g><g><rect x="22" y="111" width="192" height="26" rx="7" fill="#0b1120" stroke="#1e293b"/><text class="chip" x="32" y="128">Customer Consulting</text><rect x="184" y="121" width="5" height="6" rx="1.5" fill="#34d399"/><rect x="192" y="121" width="5" height="6" rx="1.5" fill="#34d399"/><rect x="200" y="121" width="5" height="6" rx="1.5" fill="#34d399"/></g><g><rect x="224" y="111" width="192" height="26" rx="7" fill="#0b1120" stroke="#1e293b"/><text class="chip" x="234" y="128">Product Presentation</text><rect x="386" y="121" width="5" height="6" rx="1.5" fill="#34d399"/><rect x="394" y="121" width="5" height="6" rx="1.5" fill="#34d399"/><rect x="402" y="121" width="5" height="6" rx="1.5" fill="#34d399"/></g><g><rect x="22" y="144" width="192" height="26" rx="7" fill="#0b1120" stroke="#1e293b"/><text class="chip" x="32" y="161">Sales Follow-up</text><rect x="184" y="154" width="5" height="6" rx="1.5" fill="#34d399"/><rect x="192" y="154" width="5" height="6" rx="1.5" fill="#34d399"/><rect x="200" y="154" width="5" height="6" rx="1.5" fill="#34d399"/></g><g><rect x="224" y="144" width="192" height="26" rx="7" fill="#0b1120" stroke="#1e293b"/><text class="chip" x="234" y="161">Public Speaking</text><rect x="386" y="154" width="5" height="6" rx="1.5" fill="#34d399"/><rect x="394" y="154" width="5" height="6" rx="1.5" fill="#34d399"/><rect x="402" y="154" width="5" height="6" rx="1.5" fill="#34d399"/></g>
+
+  <polygon class="gloss" points="0,0 110,0 55,192 -55,192" fill="url(#gl)"/>
+  <rect x=".5" y=".5" width="439" height="191" rx="14" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+</g>
+</svg>
